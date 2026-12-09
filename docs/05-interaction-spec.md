@@ -455,7 +455,18 @@ Tab aktif memakai accent + underline 1.5px. Tombol copy berada di footer, bukan 
 - Pseudo element `::view-transition-new(root)` menjadi layer reveal; old/new tidak memakai animasi default.
 - Tidak ada flash/hydration mismatch: tombol memakai `useSyncExternalStore` untuk mounted state.
 
-## 21. Ambient grain & glow
+## 21. Page load overlay
+
+- Muncul pada **setiap full page load** (refresh / buka baru), bukan saat navigasi internal App Router.
+- Overlay full-screen `z-75`: monogram **SQM** 58px, status mono, persentase, dan progress line gradient 2px.
+- Progress berjalan 0→100% dalam 520ms; overlay mulai keluar pada 560ms dan selesai di 900ms.
+- Exit memakai curtain reveal: seluruh overlay bergeser ke atas 340ms dengan easing `cubic-bezier(0.16,1,0.3,1)`.
+- Tidak ada tombol skip; scroll dikunci selama animasi berjalan.
+- `prefers-reduced-motion: reduce` menyembunyikan overlay sepenuhnya dan tidak mengunci scroll.
+- Overlay memakai CSS animation untuk exit, sehingga tidak meninggalkan blocker jika JavaScript gagal setelah paint.
+- Overlay berada di bawah custom cursor (z-80) dan di atas navbar/menu/progress.
+
+## 22. Ambient grain & glow
 
 - **Glow:** dua radial gradient fixed (kanan atas accent, kiri bawah accent-2), 6–10%, `mix-blend-mode: screen` di dark.
 - **Grain:** SVG fractal noise 160px, opacity 2.5% light / 4.5% dark, `soft-light`.

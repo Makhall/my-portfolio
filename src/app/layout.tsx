@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectionIndex } from "@/components/layout/SectionIndex";
 import { CustomCursor } from "@/components/fx/CustomCursor";
+import { PageLoadOverlay } from "@/components/fx/PageLoadOverlay";
 import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -89,6 +90,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable}`}>
       <body className="min-h-screen bg-bg font-sans text-ink antialiased">
         <ThemeProvider>
+          <PageLoadOverlay />
           <div aria-hidden="true" className="ambient-glow" />
           <div aria-hidden="true" className="ambient-noise" />
           <ScrollProgress />

@@ -36,7 +36,7 @@ Tanpa `RESEND_API_KEY`, form tetap bisa diuji di development: pesan divalidasi d
 | --- | --- |
 | Halaman | Hero, tech marquee, About + stack, Selected Work (4 proyek), Experience, Education + 6 sertifikasi, Contact, footer |
 | Hero | Full-bleed dengan grid + ambient glow, heading dua baris, typewriter 5 role, terminal interaktif dengan tab `query.sql` / `pipeline.py` / `status` dan tombol copy, pipeline + data quality cards, counters |
-| Global chrome | Scroll progress bar, section index rail (≥1440px), ambient grain/glow |
+| Global chrome | Page load overlay (SQM + progress + curtain reveal), scroll progress bar, section index rail (≥1440px), ambient grain/glow |
 | Theme | Dark default + light theme penuh, circular reveal 420ms via View Transitions API, reduced-motion fallback |
 | Case study | `/work` dan `/work/[slug]` untuk crime EDA, e-commerce pipeline, cafe sales, retail sales — plus tautan ke proyek asli |
 | Interaction | Hover lift/glow, custom cursor dot+ring+`VIEW`, magnetic CTA, tilt 3D, spotlight, reveal, parallax glow, counters, marquee, mobile carousel, animated mobile menu, interactive terminal, theme reveal, scroll progress + section index, ambient grain/glow |
