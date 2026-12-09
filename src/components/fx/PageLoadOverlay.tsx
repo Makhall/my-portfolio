@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-const PROGRESS_MS = 520;
-const TOTAL_MS = 900;
+const PROGRESS_MS = 1000;
+const TOTAL_MS = 1500;
 
 export function PageLoadOverlay() {
   const reduced = usePrefersReducedMotion();

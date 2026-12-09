@@ -296,7 +296,7 @@ Ringkasan fitur baru; spesifikasi lengkap ada di `docs/05-interaction-spec.md`.
 - **Ambient glow:** radial gradient accent 6–10% di sudut halaman; fixed, pointer-events none.
 - **Ambient grain:** SVG fractal noise 160px, opacity 2.5% light / 4.5% dark, soft-light.
 - **Theme reveal:** circular clip-path 420ms dari tombol; hormati reduced motion.
-- **Page load:** overlay SQM + status + persentase, progress 520ms, curtain reveal 340ms, total 900ms; nonaktif pada reduced motion.
+- **Page load:** overlay SQM + status + persentase, progress 1000ms, curtain reveal 400ms, total 1500ms; nonaktif pada reduced motion.
 - Semua layer ambient berada di bawah header, menu, progress, dan cursor.
 
 ## 7. State & interaksi

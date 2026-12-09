@@ -251,7 +251,7 @@
   overflow: hidden;
   background: var(--bg);
   will-change: transform;
-  animation: page-loader-exit 340ms cubic-bezier(0.16, 1, 0.3, 1) 560ms forwards;
+  animation: page-loader-exit 400ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms forwards;
 }
 
 .page-loader-grid {
@@ -281,7 +281,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: page-loader-fade 340ms ease 520ms forwards;
+  animation: page-loader-fade 400ms ease 1000ms forwards;
 }
 
 .page-loader-edge {

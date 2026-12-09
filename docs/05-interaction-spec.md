@@ -459,8 +459,8 @@ Tab aktif memakai accent + underline 1.5px. Tombol copy berada di footer, bukan 
 
 - Muncul pada **setiap full page load** (refresh / buka baru), bukan saat navigasi internal App Router.
 - Overlay full-screen `z-75`: monogram **SQM** 58px, status mono, persentase, dan progress line gradient 2px.
-- Progress berjalan 0→100% dalam 520ms; overlay mulai keluar pada 560ms dan selesai di 900ms.
-- Exit memakai curtain reveal: seluruh overlay bergeser ke atas 340ms dengan easing `cubic-bezier(0.16,1,0.3,1)`.
+- Progress berjalan 0→100% dalam 1000ms; overlay mulai keluar pada 1100ms dan selesai di 1500ms.
+- Exit memakai curtain reveal: seluruh overlay bergeser ke atas 400ms dengan easing `cubic-bezier(0.16,1,0.3,1)`.
 - Tidak ada tombol skip; scroll dikunci selama animasi berjalan.
 - `prefers-reduced-motion: reduce` menyembunyikan overlay sepenuhnya dan tidak mengunci scroll.
 - Overlay memakai CSS animation untuk exit, sehingga tidak meninggalkan blocker jika JavaScript gagal setelah paint.

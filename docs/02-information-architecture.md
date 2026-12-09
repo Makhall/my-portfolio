@@ -210,7 +210,7 @@ Detail ada di `docs/05-interaction-spec.md`; ini ringkasan perilaku produk.
 
 | Fitur | Perilaku | Catatan |
 | --- | --- | --- |
-| Page load | Overlay SQM + status + persentase, progress line, curtain reveal | 900ms, setiap full load; reduced motion skip |
+| Page load | Overlay SQM + status + persentase, progress line, curtain reveal | 1500ms, setiap full load; reduced motion skip |
 | Custom cursor | Dot 6px + ring 32px; membesar di link (48px) dan project card (56px + label `VIEW`) | Hanya pointer presisi; nonaktif di form, touch, reduced motion |
 | Hover | Tombol lift 2px; card lift 4px; border/shadow naik; preview zoom 1.02 | 150–220ms; tidak menggeser layout |
 | Magnetic | CTA utama, Send, Resume tertarik maksimal 8px | Reset 220ms; nonaktif touch |
