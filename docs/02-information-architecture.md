@@ -130,7 +130,7 @@ Tidak ada blog, CMS, login, testimonial, atau halaman About terpisah.
 | Card | Preview 8:5, 2 tag, judul, deskripsi 2–3 baris, impact value + penjelasan, footer “Read case study” |
 | Desktop | Grid 2 × 2; gap 24 |
 | Tablet | 2-up |
-| Mobile | Horizontal scroll-snap carousel: kartu 84vw + peek, panah 44px, dots; non-loop |
+| Mobile | Horizontal scroll-snap carousel: kartu 84vw + peek, panah 44px, dots; non-loop. Berlaku juga di `/work`, dengan panah di kanan baris eyebrow. |
 | Interaksi | Seluruh card link; hover lift; tilt 3D ±6°; spotlight; cursor ring + `VIEW`; swipe/arrow; focus ring |
 | Data | slug, title, tags, summary, impact, preview, externalUrl, year, role, stack, case study |
 

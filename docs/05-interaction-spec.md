@@ -330,7 +330,7 @@ Target: 60fps pada laptop mid-range dan mobile modern.
 
 ## 16. Mobile carousel (revisi 1.2)
 
-Selected Work memakai **carousel horizontal hanya di <768px**. Tablet dan desktop tetap grid 2 kolom (2 × 2 untuk 4 proyek).
+Selected Work di homepage dan halaman `/work` memakai **carousel horizontal hanya di <768px**. Tablet dan desktop tetap grid 2 kolom (2 × 2 untuk 4 proyek). Di `/work`, panah berada di kanan baris eyebrow dan dots di bawah carousel.
 
 ### Spesifikasi
 
