@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="720" viewBox="0 0 1152 720">
+
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A5B8FF"/>
+      <stop offset="1" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5EEAD4" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#A5B8FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#A5B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#FFFFFF08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+<rect width="1152" height="720" fill="#080C13"/>
+<rect width="1152" height="720" fill="url(#glow)"/>
+<rect width="1152" height="720" fill="url(#grid)"/>
+<text x="64" y="76" fill="#7A8597" font-family="Consolas, monospace" font-size="15" letter-spacing="3">SIDDIQ MAKHALLI / DATA ANALYST</text>
+<text x="1088" y="76" text-anchor="end" fill="#5F6B7C" font-family="Consolas, monospace" font-size="14">2026</text>
+<text x="64" y="146" fill="#5EEAD4" font-family="Consolas, monospace" font-size="14" letter-spacing="3">PIPELINE &amp; INSIGHTS</text>
+  <text x="64" y="204" fill="#F2F5FC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.4">Revenue trend</text>
+  <text x="64" y="292" fill="#F2F5FC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">3 tables</text>
+  <text x="64" y="324" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19">unified into one dataset</text>
+  <rect x="460" y="244" width="628" height="330" rx="16" fill="#0C111B" stroke="#FFFFFF12"/>
+  <line x1="492" y1="292" x2="1056" y2="292" stroke="#FFFFFF12"/><line x1="492" y1="350" x2="1056" y2="350" stroke="#FFFFFF12"/><line x1="492" y1="408" x2="1056" y2="408" stroke="#FFFFFF12"/><line x1="492" y1="466" x2="1056" y2="466" stroke="#FFFFFF12"/>
+  <g transform="translate(492 284)">
+    <path d="M 0 196 L 58 170 L 116 182 L 174 132 L 232 146 L 290 102 L 348 118 L 406 78 L 464 96 L 522 54 L 580 70 L 638 38 L 638 216 L 0 216 Z" fill="url(#area)"/>
+    <path d="M 0 196 L 58 170 L 116 182 L 174 132 L 232 146 L 290 102 L 348 118 L 406 78 L 464 96 L 522 54 L 580 70 L 638 38" fill="none" stroke="url(#brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="638" cy="38" r="7" fill="#5EEAD4"/>
+  </g>
+  <text x="484" y="540" fill="#5F6B7C" font-family="Consolas, monospace" font-size="11">MONTHLY REVENUE · ORDERS · PAYMENTS</text>
+  <rect x="64" y="540" width="108" height="34" rx="8" fill="#FFFFFF06" stroke="#FFFFFF12"/>
+  <text x="80" y="562" fill="#7A8597" font-family="Consolas, monospace" font-size="12">ORDERS</text>
+  <rect x="188" y="540" width="132" height="34" rx="8" fill="#FFFFFF06" stroke="#FFFFFF12"/>
+  <text x="204" y="562" fill="#7A8597" font-family="Consolas, monospace" font-size="12">CUSTOMERS</text>
+  <rect x="336" y="540" width="122" height="34" rx="8" fill="#FFFFFF06" stroke="#FFFFFF12"/>
+  <text x="352" y="562" fill="#7A8597" font-family="Consolas, monospace" font-size="12">PAYMENTS</text>
+<text x="1088" y="666" text-anchor="end" fill="#5F6B7C" font-family="Consolas, monospace" font-size="13">E-COMMERCE / ANALYTICAL PIPELINE</text>
+<rect x="0.5" y="0.5" width="1151" height="719" fill="none" stroke="#FFFFFF12"/>
+</svg>

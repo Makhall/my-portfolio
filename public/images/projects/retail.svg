@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="720" viewBox="0 0 1152 720">
+
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A5B8FF"/>
+      <stop offset="1" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5EEAD4" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#A5B8FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#A5B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#FFFFFF08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+<rect width="1152" height="720" fill="#080C13"/>
+<rect width="1152" height="720" fill="url(#glow)"/>
+<rect width="1152" height="720" fill="url(#grid)"/>
+<text x="64" y="76" fill="#7A8597" font-family="Consolas, monospace" font-size="15" letter-spacing="3">SIDDIQ MAKHALLI / DATA ANALYST</text>
+<text x="1088" y="76" text-anchor="end" fill="#5F6B7C" font-family="Consolas, monospace" font-size="14">2026</text>
+<text x="64" y="146" fill="#5EEAD4" font-family="Consolas, monospace" font-size="14" letter-spacing="3">IMPUTATION &amp; DASHBOARD</text>
+  <text x="64" y="204" fill="#F2F5FC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.4">90-day sales performance</text>
+  <rect x="64" y="244" width="504" height="220" rx="16" fill="#0C111B" stroke="#FFFFFF12"/>
+  <text x="88" y="278" fill="#5F6B7C" font-family="Consolas, monospace" font-size="11" letter-spacing="2">REVENUE</text>
+  <g transform="translate(92 310)">
+    <path d="M0 112 L48 92 L96 102 L144 66 L192 78 L240 42 L288 54 L336 22 L384 32 L432 8" fill="none" stroke="url(#brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 112 L48 92 L96 102 L144 66 L192 78 L240 42 L288 54 L336 22 L384 32 L432 8 L432 142 L0 142 Z" fill="url(#area)"/>
+  </g>
+  <rect x="584" y="244" width="504" height="220" rx="16" fill="#0C111B" stroke="#FFFFFF12"/>
+  <text x="608" y="278" fill="#5F6B7C" font-family="Consolas, monospace" font-size="11" letter-spacing="2">DISCOUNTS</text>
+  <rect x="620" y="384" width="24" height="42" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="674" y="358" width="24" height="68" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="728" y="372" width="24" height="54" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="782" y="340" width="24" height="86" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="836" y="364" width="24" height="62" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="890" y="318" width="24" height="108" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="944" y="348" width="24" height="78" rx="5" fill="#A5B8FF" opacity="0.55"/><rect x="998" y="302" width="24" height="124" rx="5" fill="#5EEAD4" opacity="1"/>
+  <rect x="64" y="492" width="504" height="114" rx="16" fill="#0C111B" stroke="#FFFFFF12"/>
+  <text x="88" y="526" fill="#5F6B7C" font-family="Consolas, monospace" font-size="11" letter-spacing="2">PAYMENT METHODS</text>
+  <circle cx="102" cy="554" r="4" fill="#A5B8FF"/><text x="116" y="558" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Card</text><circle cx="102" cy="570" r="4" fill="#5EEAD4"/><text x="116" y="574" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Cash</text><circle cx="102" cy="586" r="4" fill="#5EEAD4"/><text x="116" y="590" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Transfer</text>
+  <rect x="584" y="492" width="504" height="114" rx="16" fill="#0C111B" stroke="#FFFFFF12"/>
+  <text x="608" y="526" fill="#5F6B7C" font-family="Consolas, monospace" font-size="11" letter-spacing="2">TOP CATEGORIES</text>
+  <rect x="608" y="544" width="320" height="8" rx="4" fill="#5EEAD4" opacity="1"/><text x="944" y="551" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11">Beverages</text><rect x="608" y="562" width="266" height="8" rx="4" fill="#A5B8FF" opacity="0.8"/><text x="944" y="569" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11">Snacks</text><rect x="608" y="580" width="212" height="8" rx="4" fill="#A5B8FF" opacity="0.6"/><text x="944" y="587" fill="#7A8597" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11">Household</text>
+  <rect x="64" y="632" width="176" height="34" rx="8" fill="#FFFFFF06" stroke="#FFFFFF12"/>
+  <text x="80" y="654" fill="#7A8597" font-family="Consolas, monospace" font-size="12">4-PANEL DASHBOARD</text>
+  <rect x="252" y="632" width="148" height="34" rx="8" fill="#FFFFFF06" stroke="#FFFFFF12"/>
+  <text x="268" y="654" fill="#7A8597" font-family="Consolas, monospace" font-size="12">90-DAY WINDOW</text>
+<text x="1088" y="666" text-anchor="end" fill="#5F6B7C" font-family="Consolas, monospace" font-size="13">RETAIL SALES / IMPUTATION</text>
+<rect x="0.5" y="0.5" width="1151" height="719" fill="none" stroke="#FFFFFF12"/>
+</svg>
