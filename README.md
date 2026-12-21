@@ -39,13 +39,13 @@ Tanpa `RESEND_API_KEY`, form tetap bisa diuji di development: pesan divalidasi d
 | Global chrome | Page load overlay (SQM + progress + curtain reveal), scroll progress bar, section index rail (≥1440px), ambient grain/glow |
 | Theme | Dark default + light theme penuh, circular reveal 420ms via View Transitions API, reduced-motion fallback |
 | Case study | `/work` dan `/work/[slug]` untuk crime EDA, e-commerce pipeline, cafe sales, retail sales — plus tautan ke proyek asli |
-| Interaction | Hover lift/glow, custom cursor dot+ring+`VIEW`, magnetic CTA, tilt 3D, spotlight, reveal, parallax glow, counters, marquee, mobile carousel, animated mobile menu, interactive terminal, theme reveal, scroll progress + section index, ambient grain/glow |
+| Interaction | Hover lift/glow, custom cursor dot+ring+`VIEW`, magnetic CTA, tilt 3D, spotlight, reveal, parallax glow, counters, marquee, desktop work card fan (hover-forward + detail reveal), mobile carousel, animated mobile menu, interactive terminal, theme reveal, scroll progress + section index, ambient grain/glow |
 | Form | React Hook Form + Zod, honeypot, rate limit, Resend, state sukses/error/loading |
 | SEO | Metadata, OG image dinamis 1200×630, JSON-LD Person, sitemap, robots, canonical |
 | A11y | Skip link, focus visible, label/error form, mobile menu focus trap, `prefers-reduced-motion`, touch fallback |
 | Aset | Foto asli `public/about.jpg`, CV asli `public/resume.pdf`, preview dashboard SVG untuk 4 proyek, favicon SVG |
 
-**QA yang sudah dijalankan:** `npm run build`, `npm run lint`, `npm run typecheck`, serta Playwright/Edge untuk hero full-bleed, typewriter, terminal, theme toggle, mobile menu, carousel, anchor offset, form, reduced motion, overflow, broken images, dan seluruh route utama.
+**QA yang sudah dijalankan:** `npm run build`, `npm run lint`, `npm run typecheck`, serta Playwright/Edge untuk hero full-bleed, typewriter, terminal, theme toggle, mobile menu, carousel, desktop card fan (1024–1920, hover/focus/tilt/reduced motion/touch fallback), anchor offset, form, reduced motion, overflow, broken images, dan seluruh route utama.
 
 ## Struktur repo
 
@@ -61,7 +61,7 @@ portfolio/
 │  ├─ components/
 │  │  ├─ layout/ (Navbar, MobileMenu, ThemeToggle, Footer, …)
 │  │  ├─ sections/ (Hero, HeroTerminal, HeroRole, TechMarquee, About, SelectedWork, Experience, Education, Contact)
-│  │  ├─ work/ProjectCard.tsx
+│  │  ├─ work/ (ProjectCard, ProjectTrack)
 │  │  ├─ forms/ContactForm.tsx
 │  │  ├─ ui/ (Button, Badge, Chip, SectionHeading)
 │  │  └─ fx/ (CustomCursor, Magnetic, TiltCard, Reveal, Counter, Marquee, Parallax)

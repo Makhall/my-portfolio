@@ -492,6 +492,20 @@
   box-shadow: var(--shadow-card);
 }
 
+.project-card-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.project-card-detail-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .glass-pill {
   background: var(--glass);
   border: 1px solid var(--line);
@@ -853,6 +867,168 @@
   [data-reveal="pending"] {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .work-deck {
+    --fan-w: clamp(230px, 22.5vw, 352px);
+    --fan-step: calc(var(--fan-w) * 0.94);
+    position: relative;
+    isolation: isolate;
+    display: block;
+    height: clamp(700px, 48vw, 720px);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .work-slot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: var(--fan-z, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--fan-w);
+    height: 100%;
+    max-width: none;
+    margin: 0 0 0 calc(var(--fan-w) / -2);
+    pointer-events: none;
+  }
+
+  .work-slot:has(.work-fan-card[data-active="true"]),
+  .work-slot:has(.work-fan-card:focus-within) {
+    z-index: 30;
+  }
+
+  .work-slot:nth-child(1) {
+    --fan-x: calc(var(--fan-step) * -1.5);
+    --fan-y: 22px;
+    --fan-r: -8deg;
+    --fan-z: 1;
+  }
+
+  .work-slot:nth-child(2) {
+    --fan-x: calc(var(--fan-step) * -0.5);
+    --fan-y: 4px;
+    --fan-r: -3deg;
+    --fan-z: 2;
+  }
+
+  .work-slot:nth-child(3) {
+    --fan-x: calc(var(--fan-step) * 0.5);
+    --fan-y: 4px;
+    --fan-r: 3deg;
+    --fan-z: 3;
+  }
+
+  .work-slot:nth-child(4) {
+    --fan-x: calc(var(--fan-step) * 1.5);
+    --fan-y: 22px;
+    --fan-r: 8deg;
+    --fan-z: 2;
+  }
+
+  .work-fan-card {
+    position: relative;
+    z-index: var(--fan-z, 1);
+    width: 100%;
+    height: auto;
+    pointer-events: auto;
+    transform-origin: 50% 100%;
+    transform: translate3d(var(--fan-x, 0px), var(--fan-y, 0px), 0)
+      rotate(var(--fan-r, 0deg));
+    transition:
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 320ms ease;
+  }
+
+  .work-fan-card[data-active="true"],
+  .work-fan-card:focus-within {
+    --fan-y: -10px;
+    --fan-r: 0deg;
+    --fan-scale: 1.06;
+    z-index: 20;
+    opacity: 1;
+  }
+
+  .work-deck[data-active] .work-fan-card[data-active="false"]:not(:focus-within),
+  .work-deck:has(.work-fan-card:focus-within)
+    .work-fan-card:not(:focus-within):not([data-active="true"]) {
+    --fan-scale: 0.97;
+    z-index: 1;
+    opacity: 0.72;
+  }
+
+  .work-fan-card .project-card {
+    border-radius: 22px;
+    transform: scale(var(--fan-scale, 1));
+    transform-origin: 50% 50%;
+    transition:
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .work-fan-card a:focus-visible {
+    outline: none;
+  }
+
+  .work-fan-card:has(a:focus-visible) .project-card {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .work-fan-card .project-card-body {
+    padding: 20px;
+  }
+
+  .work-fan-card .project-card-detail {
+    display: grid;
+    flex: none;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 460ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms ease;
+  }
+
+  .work-fan-card .project-card-detail-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .work-fan-card .project-card-summary {
+    margin-top: 10px;
+  }
+
+  .work-fan-card .project-card-impact {
+    margin-top: 14px;
+  }
+
+  .work-fan-card .project-card-impact > p:first-child {
+    line-height: 1.25;
+  }
+
+  .work-fan-card .project-card-impact > p:last-child {
+    margin-top: 4px;
+  }
+
+  .work-fan-card .project-card-foot {
+    padding-top: 14px;
+  }
+
+  .work-fan-card .project-card-rule {
+    margin-bottom: 10px;
+  }
+
+  .work-fan-card[data-active="true"] .project-card-detail,
+  .work-fan-card:focus-within .project-card-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
 }
 
