@@ -213,9 +213,9 @@ Tinggi 22 (tag) atau 30 (skill). Padding 4/12 atau 7/12. Radius 6/8. Background 
 
 **Desktop stack / fan (≥1024px, `hover: hover`, `pointer: fine`):**
 
-- Empat kartu dalam satu deck tumpukan gaya kartu remi, **kiri paling depan**: lebar `clamp(230px, 22.5vw, 352px)`, step `clamp(64px, 5.2vw, 86px)` (strip kartu belakang terlihat ±64–90px), tinggi deck `clamp(700px, 48vw, 720px)`, radius `22px`.
-- Saat diam: rotasi `-3° / -1° / 1° / 3°` (origin bawah `50% 100%`), offset Y `0 / 6 / 12 / 18px`, z-order `4 / 3 / 2 / 1`; hanya preview 8:5 yang terlihat — tags, judul, dan detail tersembunyi.
-- Hover/focus-forward: kartu aktif lurus (`0°`), naik `10px`, skala `1.06`, z-index 30; kartu saudara tetap di slot tumpukan dengan skala `0.97`, opacity `0.72`; tags, judul, summary penuh, impact, dan “Read case study” terbuka (`0fr → 1fr`, 460ms).
+- Empat kartu dalam satu deck tumpukan gaya kartu remi, **kiri paling depan**: lebar `clamp(230px, 22.5vw, 352px)`, step `clamp(64px, 5.2vw, 86px)` (strip kartu belakang terlihat ±64–90px), tinggi deck `clamp(716px, 48vw, 736px)`, radius `22px`.
+- Saat diam: kartu kiri (depan) tegak `0°`, offset Y `0px`, **detail lengkap** (preview, tags, judul, summary, impact, “Read case study”); tiga kartu belakang hanya preview 8:5, rotasi `-1° / 1° / 3°`, offset Y `6 / 12 / 18px`, z-order `4 / 3 / 2 / 1`. (Rotasi slot `-3° / -1° / 1° / 3°`; kartu 0 memakai `-3°` hanya saat menjadi saudara.)
+- Hover/focus-forward: kartu aktif lurus (`0°`), naik `10px`, skala `1.06`, z-index 30, detail lengkap terbuka (`0fr → 1fr`, 460ms); kartu lain kembali preview-only dengan skala `0.97`, opacity `0.72`, dan **bergeser ke dua arah** dari kartu aktif sebesar `clamp(40px, 3.4vw, 56px)` (kiri aktif → kiri, kanan aktif → kanan); saudara terdekat berada di atas (`19 / 18 / 17`).
 - Tilt 3D, spotlight, focus ring, dan cursor `VIEW` tetap aktif.
 - Tablet/touch memakai grid 2 kolom dengan detail penuh; mobile memakai carousel. Detail implementasi di `docs/05-interaction-spec.md` §23.
 
@@ -284,7 +284,7 @@ Ringkasan fitur baru; spesifikasi lengkap ada di `docs/05-interaction-spec.md`.
 | Counters | Hero stats | 1.2 s ease-out, sekali, hormati reduced motion |
 | Reveal | Section headers + cards | opacity + translateY 8 px, 500 ms, sekali |
 | Parallax | Hero/contact glow | Maksimal 12 px, nonaktif di mobile |
-| Work card stack | Project cards desktop ≥1024px | Tumpukan kartu remi kiri-depan; idle preview-only; hover-forward lurus, naik, skala 1.06, detail reveal |
+| Work card stack | Project cards desktop ≥1024px | Tumpukan kartu remi kiri-depan; kartu depan penuh saat idle; hover-forward lurus, naik, skala 1.06, detail reveal, saudara bergeser ±40–56px |
 
 **Aturan:** satu elemen hanya punya satu efek utama. Jangan memasang tilt + magnetic + spotlight pada semua kartu; pilih project card untuk tilt/spotlight, CTA untuk magnetic.
 
@@ -314,7 +314,7 @@ Ringkasan fitur baru; spesifikasi lengkap ada di `docs/05-interaction-spec.md`.
 | --- | --- | --- | --- | --- | --- |
 | Primary button | Gradient | Brightness 1.05, −2 px, glow | Ring 2 px | Scale .98 | Opacity .5 |
 | Secondary button | Glass | Border strong, bg 6% | Ring 2 px | Scale .98 | Opacity .5 |
-| Project card | Border 7%, preview-only saat tumpukan idle | Border 14%, −4 px, shadow, spotlight; fan: lurus, −10 px, scale 1.06, detail reveal | Ring 2 px; fan memicu state aktif | −2 px | — |
+| Project card | Border 7%; kartu depan penuh, belakang preview-only saat idle | Border 14%, −4 px, shadow, spotlight; fan: lurus, −10 px, scale 1.06, detail reveal; saudara geser ±40–56px | Ring 2 px; fan memicu state aktif | −2 px | — |
 | Nav link | Muted | Text | Ring 2 px | — | — |
 | Input | Border 14% | Border 20% | Border accent + ring 3 px | — | Opacity .5 |
 | Theme toggle | Sesuai tema | Track 10% | Ring 2 px | Knob scale .95 | — |
@@ -361,7 +361,7 @@ Target: **WCAG 2.2 AA**.
 - Preview kartu tetap 8:5; gunakan `aspect-ratio`.
 - Contact panel menjadi stack di < 1024; form di bawah teks.
 - Timeline spine tetap di kiri; jangan di tengah pada mobile.
-- Project cards: carousel di < 768px; grid 2 kolom di 768–1023px dan semua perangkat touch; tumpukan kartu remi 4 kartu di ≥ 1024px dengan pointer presisi (idle hanya preview, hover membuka detail).
+- Project cards: carousel di < 768px; grid 2 kolom di 768–1023px dan semua perangkat touch; tumpukan kartu remi 4 kartu di ≥ 1024px dengan pointer presisi (kartu depan penuh saat diam; hover membuka detail dan menggeser kartu lain ±40–56px).
 
 ## 10. Motion
 
@@ -370,7 +370,7 @@ Target: **WCAG 2.2 AA**.
 - Stagger kartu 60 ms; maksimal 3 item terlihat.
 - Glow boleh bergerak sangat halus (≤ 12 px) hanya jika tidak mengganggu; default statis.
 - Custom cursor ring lag 80 ms; label `VIEW` 7 px mono.
-- Tumpukan kartu: transform wrapper 520 ms, detail `0fr → 1fr` 460 ms, opacity sibling 320 ms; easing `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Tumpukan kartu: transform wrapper/geser saudara 520 ms, detail `0fr → 1fr` 460 ms, opacity sibling 320 ms; easing `cubic-bezier(0.16, 1, 0.3, 1)`.
 - `prefers-reduced-motion: reduce` → semua transisi 0.01 ms, tanpa transform, marquee, cursor, tilt, magnetic, atau counter animation.
 - Detail implementasi, state, dan checklist ada di `docs/05-interaction-spec.md`.
 

@@ -883,10 +883,11 @@
   .work-deck {
     --fan-w: clamp(230px, 22.5vw, 352px);
     --fan-step: clamp(64px, 5.2vw, 86px);
+    --fan-shift: clamp(40px, 3.4vw, 56px);
     position: relative;
     isolation: isolate;
     display: block;
-    height: clamp(700px, 48vw, 720px);
+    height: clamp(716px, 48vw, 736px);
     margin-inline: 0;
     padding: 0;
     overflow: visible;
@@ -906,11 +907,6 @@
     max-width: none;
     margin: 0 0 0 calc(var(--fan-w) / -2);
     pointer-events: none;
-  }
-
-  .work-slot:has(.work-fan-card[data-active="true"]),
-  .work-slot:has(.work-fan-card:focus-within) {
-    z-index: 30;
   }
 
   .work-slot:nth-child(1) {
@@ -942,34 +938,111 @@
   }
 
   .work-fan-card {
+    --fan-dx: 0px;
     position: relative;
     z-index: var(--fan-z, 1);
     width: 100%;
     height: auto;
     pointer-events: auto;
     transform-origin: 50% 100%;
-    transform: translate3d(var(--fan-x, 0px), var(--fan-y, 0px), 0)
+    transform: translate3d(
+        calc(var(--fan-x, 0px) + var(--fan-dx, 0px)),
+        var(--fan-y, 0px),
+        0
+      )
       rotate(var(--fan-r, 0deg));
     transition:
       transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
       opacity 320ms ease;
   }
 
-  .work-fan-card[data-active="true"],
-  .work-fan-card:focus-within {
+  /* Idle: the front (leftmost) card is open with full detail. */
+  .work-deck:not([data-active]) .work-fan-card[data-open="true"] {
+    --fan-y: 0px;
+    --fan-r: 0deg;
+  }
+
+  .work-fan-card[data-active="true"] {
     --fan-y: -10px;
     --fan-r: 0deg;
     --fan-scale: 1.06;
-    z-index: 20;
     opacity: 1;
   }
 
-  .work-deck[data-active] .work-fan-card[data-active="false"]:not(:focus-within),
-  .work-deck:has(.work-fan-card:focus-within)
-    .work-fan-card:not(:focus-within):not([data-active="true"]) {
+  .work-deck[data-active] .work-fan-card[data-active="false"] {
     --fan-scale: 0.97;
-    z-index: 1;
     opacity: 0.72;
+  }
+
+  /* Active card on top; siblings shift away to both sides, nearest on top. */
+  .work-deck[data-active="0"] .work-slot:nth-child(1) {
+    z-index: 30;
+  }
+  .work-deck[data-active="0"] .work-slot:nth-child(2) {
+    z-index: 19;
+  }
+  .work-deck[data-active="0"] .work-slot:nth-child(3) {
+    z-index: 18;
+  }
+  .work-deck[data-active="0"] .work-slot:nth-child(4) {
+    z-index: 17;
+  }
+  .work-deck[data-active="0"] .work-slot:nth-child(n + 2) .work-fan-card {
+    --fan-dx: var(--fan-shift);
+  }
+
+  .work-deck[data-active="1"] .work-slot:nth-child(1) {
+    z-index: 19;
+  }
+  .work-deck[data-active="1"] .work-slot:nth-child(2) {
+    z-index: 30;
+  }
+  .work-deck[data-active="1"] .work-slot:nth-child(3) {
+    z-index: 19;
+  }
+  .work-deck[data-active="1"] .work-slot:nth-child(4) {
+    z-index: 18;
+  }
+  .work-deck[data-active="1"] .work-slot:nth-child(1) .work-fan-card {
+    --fan-dx: calc(var(--fan-shift) * -1);
+  }
+  .work-deck[data-active="1"] .work-slot:nth-child(n + 3) .work-fan-card {
+    --fan-dx: var(--fan-shift);
+  }
+
+  .work-deck[data-active="2"] .work-slot:nth-child(1) {
+    z-index: 18;
+  }
+  .work-deck[data-active="2"] .work-slot:nth-child(2) {
+    z-index: 19;
+  }
+  .work-deck[data-active="2"] .work-slot:nth-child(3) {
+    z-index: 30;
+  }
+  .work-deck[data-active="2"] .work-slot:nth-child(4) {
+    z-index: 19;
+  }
+  .work-deck[data-active="2"] .work-slot:nth-child(-n + 2) .work-fan-card {
+    --fan-dx: calc(var(--fan-shift) * -1);
+  }
+  .work-deck[data-active="2"] .work-slot:nth-child(4) .work-fan-card {
+    --fan-dx: var(--fan-shift);
+  }
+
+  .work-deck[data-active="3"] .work-slot:nth-child(1) {
+    z-index: 17;
+  }
+  .work-deck[data-active="3"] .work-slot:nth-child(2) {
+    z-index: 18;
+  }
+  .work-deck[data-active="3"] .work-slot:nth-child(3) {
+    z-index: 19;
+  }
+  .work-deck[data-active="3"] .work-slot:nth-child(4) {
+    z-index: 30;
+  }
+  .work-deck[data-active="3"] .work-slot:nth-child(-n + 3) .work-fan-card {
+    --fan-dx: calc(var(--fan-shift) * -1);
   }
 
   .work-fan-card .project-card {
@@ -1038,7 +1111,7 @@
     margin-bottom: 10px;
   }
 
-  .work-fan-card[data-active="true"] .project-card-body-reveal,
+  .work-fan-card[data-open="true"] .project-card-body-reveal,
   .work-fan-card:focus-within .project-card-body-reveal {
     grid-template-rows: 1fr;
     opacity: 1;
