@@ -492,6 +492,15 @@
   box-shadow: var(--shadow-card);
 }
 
+.project-card-body-reveal,
+.project-card-body-inner,
+.project-card-body-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .project-card-detail {
   display: flex;
   flex: 1;
@@ -873,7 +882,7 @@
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .work-deck {
     --fan-w: clamp(230px, 22.5vw, 352px);
-    --fan-step: calc(var(--fan-w) * 0.94);
+    --fan-step: clamp(64px, 5.2vw, 86px);
     position: relative;
     isolation: isolate;
     display: block;
@@ -906,30 +915,30 @@
 
   .work-slot:nth-child(1) {
     --fan-x: calc(var(--fan-step) * -1.5);
-    --fan-y: 22px;
-    --fan-r: -8deg;
-    --fan-z: 1;
+    --fan-y: 0px;
+    --fan-r: -3deg;
+    --fan-z: 4;
   }
 
   .work-slot:nth-child(2) {
     --fan-x: calc(var(--fan-step) * -0.5);
-    --fan-y: 4px;
-    --fan-r: -3deg;
-    --fan-z: 2;
+    --fan-y: 6px;
+    --fan-r: -1deg;
+    --fan-z: 3;
   }
 
   .work-slot:nth-child(3) {
     --fan-x: calc(var(--fan-step) * 0.5);
-    --fan-y: 4px;
-    --fan-r: 3deg;
-    --fan-z: 3;
+    --fan-y: 12px;
+    --fan-r: 1deg;
+    --fan-z: 2;
   }
 
   .work-slot:nth-child(4) {
     --fan-x: calc(var(--fan-step) * 1.5);
-    --fan-y: 22px;
-    --fan-r: 8deg;
-    --fan-z: 2;
+    --fan-y: 18px;
+    --fan-r: 3deg;
+    --fan-z: 1;
   }
 
   .work-fan-card {
@@ -983,10 +992,10 @@
   }
 
   .work-fan-card .project-card-body {
-    padding: 20px;
+    padding: 0;
   }
 
-  .work-fan-card .project-card-detail {
+  .work-fan-card .project-card-body-reveal {
     display: grid;
     flex: none;
     grid-template-rows: 0fr;
@@ -996,9 +1005,13 @@
       opacity 240ms ease;
   }
 
-  .work-fan-card .project-card-detail-inner {
+  .work-fan-card .project-card-body-inner {
     min-height: 0;
     overflow: hidden;
+  }
+
+  .work-fan-card .project-card-body-content {
+    padding: 20px;
   }
 
   .work-fan-card .project-card-summary {
@@ -1025,8 +1038,8 @@
     margin-bottom: 10px;
   }
 
-  .work-fan-card[data-active="true"] .project-card-detail,
-  .work-fan-card:focus-within .project-card-detail {
+  .work-fan-card[data-active="true"] .project-card-body-reveal,
+  .work-fan-card:focus-within .project-card-body-reveal {
     grid-template-rows: 1fr;
     opacity: 1;
   }

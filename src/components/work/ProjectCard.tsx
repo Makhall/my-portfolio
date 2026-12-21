@@ -27,41 +27,47 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <div className="project-card-body flex flex-1 flex-col p-6">
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </div>
+          <div className="project-card-body-reveal">
+            <div className="project-card-body-inner">
+              <div className="project-card-body-content">
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
+                </div>
 
-          <h3 className="mt-4 text-[23.1px] font-semibold leading-[29.7px] tracking-[-0.02em] text-ink">
-            {project.title}
-          </h3>
+                <h3 className="mt-4 text-[23.1px] font-semibold leading-[29.7px] tracking-[-0.02em] text-ink">
+                  {project.title}
+                </h3>
 
-          <div className="project-card-detail">
-            <div className="project-card-detail-inner">
-              <p className="project-card-summary mt-3 text-[14.3px] leading-[23.1px] text-ink-2">
-                {project.summary}
-              </p>
+                <div className="project-card-detail">
+                  <div className="project-card-detail-inner">
+                    <p className="project-card-summary mt-3 text-[14.3px] leading-[23.1px] text-ink-2">
+                      {project.summary}
+                    </p>
 
-              <div className="project-card-impact mt-6">
-                <p className="text-base font-semibold text-accent-2">
-                  {project.impact.value}
-                </p>
-                <p className="mt-1 text-[12.1px] leading-4 text-ink-3">
-                  {project.impact.label}
-                </p>
-              </div>
+                    <div className="project-card-impact mt-6">
+                      <p className="text-base font-semibold text-accent-2">
+                        {project.impact.value}
+                      </p>
+                      <p className="mt-1 text-[12.1px] leading-4 text-ink-3">
+                        {project.impact.label}
+                      </p>
+                    </div>
 
-              <div className="project-card-foot mt-auto pt-6">
-                <div className="project-card-rule mb-4 h-px bg-line" />
-                <div className="flex items-center justify-between">
-                  <span className="text-[14.3px] font-medium text-ink">
-                    Read case study
-                  </span>
-                  <ArrowUpRight
-                    size={15}
-                    className="text-accent-2 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
+                    <div className="project-card-foot mt-auto pt-6">
+                      <div className="project-card-rule mb-4 h-px bg-line" />
+                      <div className="flex items-center justify-between">
+                        <span className="text-[14.3px] font-medium text-ink">
+                          Read case study
+                        </span>
+                        <ArrowUpRight
+                          size={15}
+                          className="text-accent-2 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

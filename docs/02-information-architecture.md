@@ -127,11 +127,11 @@ Tidak ada blog, CMS, login, testimonial, atau halaman About terpisah.
 | --- | --- |
 | Tujuan | Bukti kemampuan lewat proses dan hasil, bukan galeri screenshot |
 | Konten | Label 02, H2, intro, link “View all projects”, 4 project card |
-| Card | Preview 8:5, 2 tag, judul; detail (summary penuh, impact value + penjelasan, footer “Read case study”) tersembunyi di fan dan terbuka saat hover/fokus |
-| Desktop | Fan 4 kartu simetris pada ≥1024px pointer presisi: kartu luar ±8°, dalam ±3°, center lebih tinggi; kartu hover lurus, naik 10px, scale 1.06, saudara scale 0.97 + opacity 0.72; `TiltCard` tetap aktif. Touch/tablet memakai grid 2 × 2. |
+| Card | Preview 8:5 (satu-satunya yang terlihat saat tumpukan idle); saat hover/fokus: 2 tag, judul, detail (summary penuh, impact value + penjelasan, footer “Read case study”) |
+| Desktop | Tumpukan kartu remi 4 kartu pada ≥1024px pointer presisi (kiri paling depan, strip belakang ±64–90px, rotasi −3°…3°): kartu hover lurus, naik 10px, scale 1.06, detail reveal; saudara tetap di slot, scale 0.97 + opacity 0.72; `TiltCard` tetap aktif. Touch/tablet memakai grid 2 × 2. |
 | Tablet | 2-up; fan nonaktif; seluruh detail kartu terlihat |
 | Mobile | Horizontal scroll-snap carousel: kartu 84vw + peek, panah 44px, dots; non-loop. Berlaku juga di `/work`, dengan panah di kanan baris eyebrow. |
-| Interaksi | Seluruh card link; hover-forward fan + detail reveal 460ms; tilt 3D ±6°; spotlight; cursor ring + `VIEW`; swipe/arrow; focus-within memicu state aktif; focus ring |
+| Interaksi | Seluruh card link; tumpukan kartu remi desktop + hover-forward detail reveal 460ms; tilt 3D ±6°; spotlight; cursor ring + `VIEW`; swipe/arrow; focus-within memicu state aktif; focus ring |
 | Data | slug, title, tags, summary, impact, preview, externalUrl, year, role, stack, case study |
 
 **Struktur case study (implemented):**
@@ -213,7 +213,7 @@ Detail ada di `docs/05-interaction-spec.md`; ini ringkasan perilaku produk.
 | Page load | Overlay SQM + status + persentase, progress line, curtain reveal | 1500ms, setiap full load; reduced motion skip |
 | Custom cursor | Dot 6px + ring 32px; membesar di link (48px) dan project card (56px + label `VIEW`) | Hanya pointer presisi; nonaktif di form, touch, reduced motion |
 | Hover | Tombol lift 2px; card lift 4px; border/shadow naik; preview zoom 1.02 | 150–220ms; tidak menggeser layout |
-| Work card fan | 4 kartu arc di desktop; hover/focus membuat kartu aktif lurus, naik, scale 1.06 dan membuka detail; saudara redup 0.72 | 520ms transform, 460ms detail; fallback grid 2 kolom, mobile carousel, reduced motion statis |
+| Work card stack | 4 kartu menumpuk kiri-depan di desktop (idle hanya preview); hover/focus membuat kartu aktif lurus, naik, scale 1.06 dan membuka detail; saudara tetap di slot, redup 0.72 | 520ms transform, 460ms detail; fallback grid 2 kolom, mobile carousel, reduced motion statis |
 | Magnetic | CTA utama, Send, Resume tertarik maksimal 8px | Reset 220ms; nonaktif touch |
 | Tilt 3D | Project card miring maksimal 6° mengikuti pointer | Perspective 900px; reset saat keluar |
 | Spotlight | Glow radial mengikuti pointer di project card/contact panel | Opacity rendah; nonaktif touch |
@@ -265,7 +265,7 @@ Jangan mengirim isi pesan, email, atau nama ke analytics.
 - **Gambar gagal:** tampilkan gradient placeholder + inisial proyek.
 - **Form offline:** tampilkan pesan error jaringan + alamat email.
 - **Rate limit:** pesan “Too many messages — try again in an hour.”
-- **Reduced motion:** nonaktifkan cursor khusus, reveal, parallax, marquee, tilt, magnetic, dan counter animation; hover hanya warna/border. Pada fan, kartu tidak diskalakan/dianimasikan dan detail langsung tampil.
+- **Reduced motion:** nonaktifkan cursor khusus, reveal, parallax, marquee, tilt, magnetic, dan counter animation; hover hanya warna/border. Pada tumpukan kartu, kartu tidak diskalakan/dianimasikan dan detail langsung tampil.
 - **Touch:** nonaktifkan cursor khusus, tilt, magnetic, spotlight, dan fan; hover tidak boleh “sticky”. Kartu memakai grid 2 kolom dengan detail penuh.
 - **JS mati:** konten tetap terbaca; form menampilkan fallback `mailto:`; reveal tidak menyembunyikan konten.
 - **Nama panjang:** H1 dan card title wrap, bukan truncate.
