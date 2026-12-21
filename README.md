@@ -39,13 +39,13 @@ Tanpa `RESEND_API_KEY`, form tetap bisa diuji di development: pesan divalidasi d
 | Global chrome | Page load overlay (SQM + progress + curtain reveal), scroll progress bar, section index rail (≥1440px), ambient grain/glow |
 | Theme | Dark default + light theme penuh, circular reveal 420ms via View Transitions API, reduced-motion fallback |
 | Case study | `/work` dan `/work/[slug]` untuk crime EDA, e-commerce pipeline, cafe sales, retail sales — plus tautan ke proyek asli |
-| Interaction | Hover lift/glow, custom cursor dot+ring+`VIEW`, magnetic CTA, tilt 3D, spotlight, reveal, parallax glow, counters, marquee, desktop work card stack-fan (front card full detail, preview strips; hover-forward, siblings spread ±40–56px + detail reveal), mobile carousel, animated mobile menu, interactive terminal, theme reveal, scroll progress + section index, ambient grain/glow |
+| Interaction | Hover lift/glow, custom cursor dot+ring+`VIEW`, magnetic CTA, tilt 3D, spotlight, reveal, parallax glow, counters, marquee, desktop work card stack-fan (ukuran kartu = grid 2 kolom dengan skala proporsional, kartu aktif & non-aktif identik; front card full detail, preview strips; hover-forward, siblings spread ±40–56px + detail reveal), mobile carousel, animated mobile menu, interactive terminal, theme reveal, scroll progress + section index, ambient grain/glow |
 | Form | React Hook Form + Zod, honeypot, rate limit, Resend, state sukses/error/loading |
 | SEO | Metadata, OG image dinamis 1200×630, JSON-LD Person, sitemap, robots, canonical |
 | A11y | Skip link, focus visible, label/error form, mobile menu focus trap, `prefers-reduced-motion`, touch fallback |
 | Aset | Foto asli `public/about.jpg`, CV asli `public/resume.pdf`, preview dashboard SVG untuk 4 proyek, favicon SVG |
 
-**QA yang sudah dijalankan:** `npm run build`, `npm run lint`, `npm run typecheck`, serta Playwright/Edge untuk hero full-bleed, typewriter, terminal, theme toggle, mobile menu, carousel, desktop card stack-fan (1024–1920, front-card detail, sibling spread on hover/focus, tilt/reduced motion/touch fallback), anchor offset, form, reduced motion, overflow, broken images, dan seluruh route utama.
+**QA yang sudah dijalankan:** `npm run build`, `npm run lint`, `npm run typecheck`, serta Playwright/Edge untuk hero full-bleed, typewriter, terminal, theme toggle, mobile menu, carousel, desktop card stack-fan (1024–1920, ukuran kartu = grid 2 kolom dengan skala proporsional, kartu aktif/non-aktif identik, front-card detail, sibling spread on hover/focus, tilt/reduced motion/touch fallback), anchor offset, form, reduced motion, overflow, broken images, dan seluruh route utama.
 
 ## Struktur repo
 

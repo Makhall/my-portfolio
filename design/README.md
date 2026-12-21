@@ -70,7 +70,7 @@ Site memakai skala tipografi **+10%** dari mockup. Jika mengganti font, perbarui
 Frame `Interaction States — 1440` menampilkan:
 
 - Hover button: lift, glow, arrow shift.
-- Hover project card: lift, border, spotlight, cursor `VIEW`; tumpukan kartu desktop: kartu depan penuh saat diam, hover-forward, lurus, saudara bergeser ±40–56px agar tetap terlihat, detail reveal.
+- Hover project card: lift, border, spotlight, cursor `VIEW`; tumpukan kartu desktop: kartu depan penuh saat diam, ukuran kartu mengikuti grid 2 kolom dengan skala proporsional dan kartu aktif/non-aktif identik, hover-forward, lurus, saudara bergeser ±40–56px agar tetap terlihat, detail reveal.
 - Custom cursor: default, link, project card, text.
 - Tilt 3D + magnetic button.
 - Reveal + parallax.

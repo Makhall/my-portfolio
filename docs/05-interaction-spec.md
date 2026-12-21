@@ -23,7 +23,7 @@ Revisi 1.1 menambahkan lapisan interaksi yang **halus, disengaja, dan tidak meng
 | Counters | Hero stats | Masuk viewport | Nilai final | Nilai final |
 | Reveal | Section headers + cards | Masuk viewport | Langsung tampil | Langsung tampil |
 | Parallax | Hero/contact glow | Scroll | Nonaktif | Nonaktif |
-| Work card stack | Project cards, desktop ≥1024px pointer fine | Hover/focus | Detail & pergeseran langsung tampil, tanpa animasi/skala | Fallback grid 2 kolom |
+| Work card stack | Project cards, desktop ≥1024px pointer fine | Hover/focus | Detail & pergeseran langsung tampil, tanpa animasi | Fallback grid 2 kolom |
 
 ## 2. Motion tokens
 
@@ -485,9 +485,9 @@ Tab aktif memakai accent + underline 1.5px. Tombol copy berada di footer, bukan 
 - [ ] Ambient tidak menutupi klik atau fokus.
 - [ ] Tidak ada horizontal overflow / hydration error.
 
-## 23. Desktop project card stack / fan (revisi 1.5)
+## 23. Desktop project card stack / fan (revisi 2.7)
 
-Selected Work di homepage dan `/work` memakai deck 4 kartu di desktop dengan **tumpukan gaya kartu remi (kartu kiri paling depan)**; kartu depan tampil penuh dengan seluruh detail, sedangkan hover/fokus membuka kartu yang aktif dan menggeser kartu lain agar tetap terlihat. Komponen bersama: `ProjectTrack` (membungkus `ProjectCard` + `TiltCard`).
+Selected Work di homepage dan `/work` memakai deck 4 kartu di desktop dengan **tumpukan gaya kartu remi (kartu kiri paling depan)**; kartu depan tampil penuh dengan seluruh detail, sedangkan hover/fokus membuka kartu yang aktif dan menggeser kartu lain agar tetap terlihat. Ukuran kartu mengikuti lebar kartu grid 2 kolom sebelum fan dan seluruh tipografi, padding, margin, radius, ikon, serta spotlight diskalakan proporsional; kartu aktif dan non-aktif berukuran identik. Komponen bersama: `ProjectTrack` (membungkus `ProjectCard` + `TiltCard`).
 
 ### Cakupan media
 
@@ -500,43 +500,45 @@ Selected Work di homepage dan `/work` memakai deck 4 kartu di desktop dengan **t
 
 | Aspek | Nilai |
 | --- | --- |
-| Lebar kartu | `clamp(230px, 22.5vw, 352px)` |
+| Lebar kartu | `calc(50vw - 41.2px)` pada 1024–1199px, `calc(50vw - 45.2px)` pada 1200–1439px, `calc(50vw - 75.2px)` pada ≥1440px — sama persis dengan kartu grid 2 kolom sebelum fan: `470.8px` @1024, `594.8px` @1280, `644.8px` @1440, `884.8px` @1920 |
+| Skala proporsional | `--fan-k: tan(atan2(var(--fan-w), 470.8px))` → `1` @1024, `1.2634` @1280, `1.3696` @1440, `1.8794` @1920; mengalikan padding body `26.4px`, gap tags `8.8px`, tag (padding `4px 8px`, font `9.9px`, radius `6px`), judul (margin-top `17.6px`, font `23.1px / 29.7px`), summary (margin-top `13.2px`, font `14.3px / 23.1px`), impact (margin-top `26.4px`, value `17.6px / 26.4px`, label margin-top `4.4px`, font `12.1px / 17.6px`), footer (padding-top `26.4px`), rule (margin-bottom `17.6px`), CTA (`14.3px / 21.45px`), ikon panah `15px`, radius kartu `20px`, spotlight `180px` |
 | Jarak antar pusat (step) | `clamp(64px, 5.2vw, 86px)` — strip kartu belakang yang terlihat ±64–90px |
-| Tinggi deck | `clamp(716px, 48vw, 736px)` — ruang cadangan agar kartu aktif tidak menggeser layout |
+| Tinggi deck | `calc(690.9px * var(--fan-k) + 48px)` → `738.9px` @1024, `920.9px` @1280, `994.2px` @1440, `1346.4px` @1920 — ruang cadangan untuk kartu tertinggi + lift agar tidak menggeser layout |
 | Slot | absolut, center, `pointer-events: none`; kartu `pointer-events: auto` |
 | Urutan tumpukan idle | **kiri paling depan**: kartu 0 (kiri) terbuka penuh, z-index `4 / 3 / 2 / 1` untuk kartu 0–3 |
 | Kartu depan (0) | tegak `0°`, offset Y `0px`, **detail lengkap**: preview 8:5 + tags + judul + summary + impact + “Read case study” |
 | Kartu belakang (1–3) | **hanya preview 8:5** (body tersembunyi: `grid-template-rows: 0fr`, opacity 0); rotasi `-1° / 1° / 3°`, offset Y `6 / 12 / 18px` |
 | Rotasi slot | `-3° / -1° / 1° / 3°` (kartu 0 memakai `-3°` hanya saat menjadi saudara); origin rotasi `50% 100%` |
-| Radius kartu | `22px`; padding body saat terbuka `20px` |
+| Radius & ukuran | Radius kartu `calc(20px * var(--fan-k))`; padding body saat terbuka `calc(26.4px * var(--fan-k))`. Semua kartu (aktif maupun tidak) memakai lebar dan skala yang sama — **tidak ada `scale`** pada kartu aktif maupun saudara; pembeda hanya z-index, posisi/rotasi, opacity, dan konten (detail penuh vs preview-only) |
 
 ### Hover-forward & geser saudara
 
 - State di `ProjectTrack`: `hovered` (pointer), `focused` (keyboard di dalam deck); `active = hovered ?? focused`; `open = active ?? 0`.
 - Deck mendapat `data-active="0..3"` saat ada kartu aktif; tiap kartu mendapat `data-active` dan `data-open` (kartu terbuka = kartu aktif, atau kartu 0 saat idle).
-- Kartu aktif/fokus: **detail lengkap terbuka** (tags, judul, summary penuh tanpa clamp, impact value + label, “Read case study”) dengan `grid-template-rows: 0fr → 1fr` `460ms cubic-bezier(0.16, 1, 0.3, 1)` + opacity `240ms ease`; lurus (`0°`), `translateY(-10px)`, `scale(1.06)`, slot `z-index: 30`, opacity 1.
-- Kartu lain: kembali menjadi **preview-only** (termasuk kartu 0 bila bukan yang aktif), `scale(0.97)`, opacity `0.72`.
+- Kartu aktif/fokus: **detail lengkap terbuka** (tags, judul, summary penuh tanpa clamp, impact value + label, “Read case study”) dengan `grid-template-rows: 0fr → 1fr` `460ms cubic-bezier(0.16, 1, 0.3, 1)` + opacity `240ms ease`; lurus (`0°`), `translateY(-10px)`, slot `z-index: 30`, opacity 1; ukuran kartu tidak berubah.
+- Kartu lain: kembali menjadi **preview-only** (termasuk kartu 0 bila bukan yang aktif), opacity `0.72`; ukuran tetap sama dengan kartu aktif.
 - **Saudara bergeser ke dua arah** dari kartu aktif: kartu di kiri aktif bergeser ke kiri, kartu di kanan aktif bergeser ke kanan, masing-masing sebesar `--fan-shift: clamp(40px, 3.4vw, 56px)`. Saat kartu 0 aktif, semua saudara (kanan) bergeser ke kanan.
 - Z-index saudara diurutkan berdasarkan jarak ke kartu aktif (`19 / 18 / 17`, makin dekat makin atas) sehingga tiap kartu belakang tetap terlihat sebagai strip di kiri/kanan kartu aktif; kartu aktif tetap `30`.
-- Transisi wrapper (geser + rotasi + lift): transform `520ms cubic-bezier(0.16, 1, 0.3, 1)`, opacity `320ms ease`; skala `.project-card` juga `520ms`.
+- Transisi wrapper (geser + rotasi + lift): transform `520ms cubic-bezier(0.16, 1, 0.3, 1)`, opacity `320ms ease`; tidak ada transisi skala kartu.
 - `pointerleave` di deck mereset `hovered`; fokus yang keluar dari deck mereset `focused`; idle mengembalikan kartu 0 sebagai kartu depan terbuka.
 - Tilt 3D (`TiltCard`), spotlight, preview zoom, focus ring, dan custom cursor `VIEW` tetap aktif di dalam kartu.
 
 ### Aksesibilitas & fallback
 
-- Keyboard: fokus pada kartu (Tab) mengisi `focused`, membuka kartu tersebut, menggeser dan meredupkan saudara; urutan tab tetap urut DOM; Enter mengikuti link `TiltCard`. Focus ring 2px offset 3px digambar pada `.project-card` agar mengikuti skala kartu aktif, sementara outline anchor dimatikan hanya di dalam media fan.
-- `prefers-reduced-motion: reduce`: durasi transisi menjadi `0.01ms`; transform kartu (`.card-surface`) dimatikan sehingga tidak ada skala animatif; pergeseran saudara dan pembukaan detail terjadi instan; posisi tumpukan tetap dapat difokus/dibaca.
+- Keyboard: fokus pada kartu (Tab) mengisi `focused`, membuka kartu tersebut, menggeser dan meredupkan saudara; urutan tab tetap urut DOM; Enter mengikuti link `TiltCard`. Focus ring 2px offset 3px digambar pada `.project-card` agar mengikuti transform kartu aktif, sementara outline anchor dimatikan hanya di dalam media fan.
+- `prefers-reduced-motion: reduce`: durasi transisi menjadi `0.01ms`; transform tilt/lift pada `.card-surface` dan zoom preview dimatikan; pergeseran saudara dan pembukaan detail terjadi instan; posisi tumpukan tetap dapat difokus/dibaca.
 - Touch/coarse pointer: tidak ada fan transform; grid 2 kolom dengan detail penuh; `data-active`/`data-open` tidak mengubah tampilan.
-- Diukur di 1024, 1280, 1440, 1920 (dark & light, homepage & `/work`): kartu depan idle penuh (summary tidak terpotong), strip belakang 64–93px, hover semua indeks tepat, saudara bergeser ±40–56px, overflow horizontal 0, error console 0.
+- Diukur di 1024, 1280, 1440, 1920 (dark & light, homepage & `/work`): lebar kartu sama dengan grid 2 kolom (470.8 / 594.8 / 644.8 / 884.8px), skala kartu 1 di semua state, kartu depan idle penuh (summary tidak terpotong), strip belakang 64–86px, hover semua indeks tepat, saudara bergeser ±40–56px, tinggi deck 738.9 / 920.9 / 994.2 / 1346.4px, overflow horizontal 0, error console 0.
 
 ### QA checklist
 
 - [ ] Di ≥1024px pointer fine, saat diam kartu kiri tampil penuh dengan preview, tags, judul, summary, impact, dan “Read case study”; tiga kartu belakang hanya strip preview ±64–90px.
+- [ ] Kartu aktif dan non-aktif berukuran identik (tidak ada `scale`); tipografi, padding, margin, radius, ikon, dan spotlight terskala proporsional mengikuti kartu grid 2 kolom (`k = lebar kartu / 470.8px`).
 - [ ] Hover/fokus kartu mana pun: kartu aktif lurus, naik, membuka detail lengkap; kartu lain kembali preview-only, meredup, dan bergeser ±40–56px ke kiri/kanan sehingga semuanya tetap terlihat.
 - [ ] Pointer keluar deck mengembalikan kartu kiri sebagai kartu depan terbuka, tanpa flicker.
 - [ ] Tilt 3D tetap mengubah `transform` link saat hover; klik kartu (termasuk kartu belakang) membuka case study yang benar.
 - [ ] Fokus keyboard membuka detail kartu, menggeser saudara, dan menaikkan z-index; Enter menavigasi.
-- [ ] Di 1024–1920px kartu aktif tidak terpotong navbar dan tidak menimbulkan overflow horizontal.
+- [ ] Di 1024–1920px kartu tidak terpotong navbar/deck dan tidak menimbulkan overflow horizontal; tinggi deck mengikuti skala kartu tanpa layout shift.
 - [ ] Di 900px (tablet) dan 390px (mobile) tidak ada transform fan; tablet grid 2 kolom, mobile carousel dengan panah.
 - [ ] Perangkat touch lebar (1366px) memakai grid, bukan fan.
 - [ ] Reduced motion: tanpa animasi, detail dan pergeseran langsung tampil, tidak ada error console.

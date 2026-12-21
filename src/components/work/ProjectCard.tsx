@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
             alt={project.previewAlt}
             width={1152}
             height={720}
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 84vw"
+            sizes="(min-width: 768px) 50vw, 84vw"
             unoptimized={project.preview.endsWith(".svg")}
             loading="eager"
             className="project-preview h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
@@ -30,13 +30,13 @@ export function ProjectCard({ project }: { project: Project }) {
           <div className="project-card-body-reveal">
             <div className="project-card-body-inner">
               <div className="project-card-body-content">
-                <div className="flex flex-wrap gap-2">
+                <div className="project-card-tags flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </div>
 
-                <h3 className="mt-4 text-[23.1px] font-semibold leading-[29.7px] tracking-[-0.02em] text-ink">
+                <h3 className="project-card-title mt-4 text-[23.1px] font-semibold leading-[29.7px] tracking-[-0.02em] text-ink">
                   {project.title}
                 </h3>
 
@@ -58,7 +58,7 @@ export function ProjectCard({ project }: { project: Project }) {
                     <div className="project-card-foot mt-auto pt-6">
                       <div className="project-card-rule mb-4 h-px bg-line" />
                       <div className="flex items-center justify-between">
-                        <span className="text-[14.3px] font-medium text-ink">
+                        <span className="project-card-cta text-[14.3px] font-medium text-ink">
                           Read case study
                         </span>
                         <ArrowUpRight
