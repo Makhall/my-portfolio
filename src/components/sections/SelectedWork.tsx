@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/content/projects";
-import { ProjectTrack } from "@/components/work/ProjectTrack";
+import { ProjectCard } from "@/components/work/ProjectCard";
+import { Reveal } from "@/components/fx/Reveal";
 import { CarouselArrows, CarouselDots } from "@/components/ui/Carousel";
 import { useCarousel } from "@/hooks/useCarousel";
 
@@ -50,11 +51,22 @@ export function SelectedWork() {
           </div>
         </div>
 
-        <ProjectTrack
-          trackRef={ref}
-          ariaLabel="Selected work projects"
-          className="mt-12"
-        />
+        <div
+          ref={ref}
+          role="region"
+          aria-label="Selected work projects"
+          className="no-scrollbar mt-12 -mx-[20px] flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-[20px] px-[20px] pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+        >
+          {projects.map((project, index) => (
+            <Reveal
+              key={project.slug}
+              delay={index * 60}
+              className="h-full w-[84vw] max-w-[380px] shrink-0 snap-start md:w-auto md:max-w-none"
+            >
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
+        </div>
 
         <CarouselDots
           count={projects.length}

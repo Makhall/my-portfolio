@@ -70,7 +70,7 @@ Site memakai skala tipografi **+10%** dari mockup. Jika mengganti font, perbarui
 Frame `Interaction States — 1440` menampilkan:
 
 - Hover button: lift, glow, arrow shift.
-- Hover project card: lift, border, spotlight, cursor `VIEW`; tumpukan kartu desktop: kartu depan penuh saat diam, ukuran kartu mengikuti grid 2 kolom dengan skala proporsional dan kartu aktif/non-aktif identik, hover-forward, lurus, saudara bergeser ±40–56px agar tetap terlihat, detail reveal.
+- Hover project card: lift, border, spotlight, cursor `VIEW`.
 - Custom cursor: default, link, project card, text.
 - Tilt 3D + magnetic button.
 - Reveal + parallax.
@@ -123,8 +123,8 @@ Simpan ke `design/exports/` dengan nama yang sama agar link di README tetap vali
 
 - Mockup masih memakai komposisi **centered 1200 px** dari revisi 2.0. Implementasi web sudah **full-bleed** (padding 20–32 px, rail kanan 92 px di ≥1440 px); mockup belum di-regenerate untuk perubahan layout ini.
 - Animasi hover/cursor/marquee/counter hanya direpresentasikan di state board, tidak diputar di frame utama.
-- Carousel mobile Work, animasi hamburger/overlay menu, dan tumpukan kartu desktop (kartu depan penuh, hover-forward dengan geser saudara) adalah enhancement implementasi (belum ada di frame statis mockup).
-- Mockup menampilkan **3 kartu proyek unggulan** dari 4 proyek; site menampilkan keempatnya dalam tumpukan kartu desktop (≥1024px pointer presisi; kartu depan penuh, sisanya strip preview), grid 2×2 di tablet/touch, dan carousel di mobile, serta `/work`.
+- Carousel mobile Work dan animasi hamburger/overlay menu adalah enhancement implementasi.
+- Mockup menampilkan **3 kartu proyek unggulan** dari 4 proyek; site menampilkan keempatnya dalam grid 2×2 dan `/work`.
 - Preview proyek di mockup adalah dashboard abstrak. Site memakai preview SVG khusus (`crime`, `ecommerce`, `cafe`, `retail`).
 - Foto portrait asli belum dimasukkan ke mockup; site memakai `public/about.jpg`.
 - Hero code card memakai tab terminal data, copy, progress bar, dan section index rail.
@@ -142,7 +142,7 @@ Simpan ke `design/exports/` dengan nama yang sama agar link di README tetap vali
 | Global chrome | `ScrollProgress`, `SectionIndex`, ambient CSS |
 | Tech marquee | `TechMarquee`, `Marquee` |
 | About + stack | `About`, `Chip` |
-| Selected Work | `SelectedWork`, `ProjectTrack`, `ProjectCard`, `TiltCard`, `Spotlight` |
+| Selected Work | `SelectedWork`, `ProjectCard`, `TiltCard`, `Spotlight` |
 | Experience | `Experience` |
 | Education | `Education` |
 | Contact | `Contact`, `ContactForm`, `Magnetic` |
